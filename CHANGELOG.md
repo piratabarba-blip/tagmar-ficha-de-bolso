@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.2.3
+
+- As magias do Compêndio levam os presets de duração e animação para o JSON do Foundry. A Bola de Fogo usa a regra de área do módulo Tagmar Efeitos Mágicos atualizado. A ficha continua abrindo sem o módulo.
+
 ## 1.2.2
 
 - O nível comprado de um Grupo de Armas fica limitado ao Estágio do personagem.

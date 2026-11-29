@@ -1085,11 +1085,12 @@ catalogTree.addEventListener('toggle',event=>{
 },true);
 resetCatalogTree();
 
-function catalogItemCopy({type,name,system,imgXXX}){
+function catalogItemCopy({type,name,system,imgXXX,spellFx}){
  const item={...newItem(type,name),system:clone(system)};
  const stats=session.actor._stats;
  const systemId=stats?.exportSource?.systemId??stats?.systemId??session.actor.flags?.exportSource?.system;
  if(systemId==='tagmar_rpg'&&imgXXX)item.img=imgXXX;
+ if(type==='Magia'&&spellFx)item.flags['tagmar-token-fx']=clone(spellFx);
  if(type==='Pertence'&&Number(item.system.quant??0)===0)item.system.quant=1;
  if(type==='Habilidade'&&Number(item.system.nivel??0)===0)item.system.total=-7;
  return item;

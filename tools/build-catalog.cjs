@@ -42,12 +42,13 @@ const catalog = sources.flatMap(([file, source]) => {
   return names;
  }
  return documents.filter(item => types.has(item.type) && item.flags?.tagmarSync?.official !== false)
-  .map(({name, type, system, folder, img}) => {
+  .map(({name, type, system, folder, img, flags}) => {
    const folders = folderPath(folder);
    const section = folders[0]?.match(/^\d{2}(?= - )/)?.[0];
    if (!section) throw Error(`Categoria ausente para ${name} em ${source}.`);
    const category = source === 'Terras Selvagens' && section === '08' ? '10' : section;
-   return {name, type, system, source, category, folders, imgXXX:xxxImage(img)};
+   const spellFx = type === 'Magia' ? flags?.['tagmar-token-fx'] : undefined;
+   return {name, type, system, source, category, folders, imgXXX:xxxImage(img), spellFx};
   });
 });
 catalog.sort((a,b) => a.name.localeCompare(b.name,'pt-BR') || a.source.localeCompare(b.source,'pt-BR'));
