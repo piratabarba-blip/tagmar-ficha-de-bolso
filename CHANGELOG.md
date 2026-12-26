@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.2.4
+
+- Preserva os saldos temporários de EH e EF ao recalcular por pontos ou sorteio.
+- Atualiza 2.419 entradas dos compêndios do Foundry, incluindo pesos, grupos de armas, técnicas de Terras Selvagens e efeitos de magia e ataque. Itens adicionados pelo catálogo levam a referência da edição escolhida.
+- Mantém os itens e níveis das fichas já salvas. Para reimportar sem recalcular a ficha, escolha **Preservar valores**.
+
 ## 1.2.3
 
 - As magias do Compêndio levam os presets de duração e animação para o JSON do Foundry. A Bola de Fogo usa a regra de área do módulo Tagmar Efeitos Mágicos atualizado. A ficha continua abrindo sem o módulo.

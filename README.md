@@ -1,10 +1,10 @@
-# Tagmar — Ficha de Bolso 1.2
+# Tagmar — Ficha de Bolso 1.2.4
 
 Editor local para criar, consultar e editar personagens do Tagmar fora do Foundry. Comece no estágio 1 ou abra uma ficha exportada. Ao terminar, baixe o JSON para levar à mesa.
 
 Abra o editor no navegador ou na versão portátil para Windows. Você pode montar ou consultar seu personagem com o Foundry do mestre fechado. O editor funciona offline e os arquivos ficam no seu computador.
 
-**[Baixar o portátil para Windows (.exe)](https://github.com/piratabarba-blip/tagmar-ficha-de-bolso/releases/download/v1.2.3/Tagmar-Ficha-de-Bolso.exe)** · **[Baixar o editor HTML](https://github.com/piratabarba-blip/tagmar-ficha-de-bolso/releases/download/v1.2.3/Ficha.de.Bolso.html)** · [Baixar o pacote ZIP](https://github.com/piratabarba-blip/tagmar-ficha-de-bolso/releases/download/v1.2.3/tagmar-ficha-de-bolso-1.2.3.zip)
+**[Baixar o portátil para Windows (.exe)](https://github.com/piratabarba-blip/tagmar-ficha-de-bolso/releases/download/v1.2.4/Tagmar-Ficha-de-Bolso.exe)** · **[Baixar o editor HTML](https://github.com/piratabarba-blip/tagmar-ficha-de-bolso/releases/download/v1.2.4/Ficha.de.Bolso.html)** · [Baixar o pacote ZIP](https://github.com/piratabarba-blip/tagmar-ficha-de-bolso/releases/download/v1.2.4/tagmar-ficha-de-bolso-1.2.4.zip)
 
 Na **1.2**, a criação tem um guia de 15 passos e os Grupos de Armas ficam em Combate, com uma lista de armas por sigla. [Histórico de versões](CHANGELOG.md)
 
@@ -60,7 +60,7 @@ Use **+** e **−** na linha de uma habilidade, técnica de combate ou magia par
 - O menu **Dados avançados** permite editar o JSON completo, incluindo campos especiais não exibidos nas abas.
 - Use **Desfazer** e **Refazer** para voltar até 30 operações.
 
-O **Compêndio** da lateral inclui 2.369 entradas de **Criação de Fichas** e **Terras Selvagens**. Clique numa categoria ou pasta para expandir na própria lista e clique de novo para recolher. A busca percorre a categoria selecionada ou o Compêndio inteiro quando o filtro está em **Todas as categorias**. Arraste um resultado para a ficha ou clique em **+** para adicionar uma cópia editável. Para substituir a raça ou a profissão, confirme a troca.
+O **Compêndio** da lateral inclui 2.419 entradas de **Criação de Fichas** e **Terras Selvagens**. Clique numa categoria ou pasta para expandir na própria lista e clique de novo para recolher. A busca percorre a categoria selecionada ou o Compêndio inteiro quando o filtro está em **Todas as categorias**. Arraste um resultado para a ficha ou clique em **+** para adicionar uma cópia editável. Para substituir a raça ou a profissão, confirme a troca.
 
 Em **03 - Habilidades**, use **Adicionar habilidades comuns** ou abra uma das seis pastas e escolha **Adicionar grupo**. A ficha mantém as habilidades que você já tem e adiciona somente as que faltam. Habilidades novas começam sem treino. A criação manual continua disponível.
 
@@ -108,7 +108,7 @@ A reimportação de uma ficha criada no editor foi conferida em uma mesa do Tagm
 
 O código-fonte do executável e as [instruções de compilação](tools/portable/README.md) também acompanham o pacote ZIP.
 
-Base de desenvolvimento: Tagmar XXX `2.7.0-v14.1-rc.52`, para Foundry V14. As funções de cálculo e o esquema foram comparados com a cópia local do Tagmar 3ER Oficial e não apresentaram diferenças. Os hashes dos arquivos de origem estão em `vendor/provenance.json`.
+As regras e o catálogo da versão 1.2.4 foram conferidos com o Tagmar XXX 2.7.0-v14.1-rc.86 e o Tagmar 3ER Oficial 2.7.0-v14.1-official.71 no Foundry 14.370. As versões de origem estão em vendor/provenance.json. Os saldos temporários de EH e EF já registrados no JSON são preservados ao recalcular. O catálogo se aplica aos itens novos e mantém os itens personalizados da ficha existente.
 
 - `src/`: modelo de dados, interface e estilos do editor.
 - `vendor/`: templates, esquema, funções e estilos reaproveitados, biblioteca Handlebars e créditos.

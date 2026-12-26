@@ -818,7 +818,7 @@ const SKILL_GROUPS = [
  ["subterfugio", "Subterfúgio"], ["influencia", "Influência"], ["geral", "Geral"]
 ];
 const FIELD_OPTIONS = {
- Combate: {bonus: ATTACK_ATTRIBUTES, bonus_dano: ATTACK_ATTRIBUTES, tipo: ["", "CD", "CI", "CL", "CLD", "EL", "CmE", "CmM", "EM", "PmA", "PmL", "CpE", "CpM", "EP", "PP", "PpA", "PpB"]},
+ Combate: {bonus: ATTACK_ATTRIBUTES, bonus_dano: ATTACK_ATTRIBUTES, tipo: ["", "CD", "CI", "CL", "CLD", "EL", "CmE", "CmM", "EM", "PmA", "PmL", "CpE", "CpM", "EP", "PP", "PpA", "PpB", "CC", "CpF", "MAG", "EP/CpE", "EP/CmM", "EM/CmM", "Combate com Escudo"]},
  Defesa: {"defesa_base.tipo": ["", "L", "M", "P"]},
  Efeito: {atributo: [...ATTRS, "EF", "ABS", "DEF", "KMA", "VB", "RFIS", "RMAG", "PHAB", "PTEC", "PARM", "PMAG"],
   tipo: ["+", "-", "/", "*"]},
@@ -1085,12 +1085,19 @@ catalogTree.addEventListener('toggle',event=>{
 },true);
 resetCatalogTree();
 
-function catalogItemCopy({type,name,system,imgXXX,spellFx}){
+function catalogItemCopy({type,name,system,imgXXX,spellFx,pack,sourceId,sync}){
  const item={...newItem(type,name),system:clone(system)};
  const stats=session.actor._stats;
  const systemId=stats?.exportSource?.systemId??stats?.systemId??session.actor.flags?.exportSource?.system;
  if(systemId==='tagmar_rpg'&&imgXXX)item.img=imgXXX;
- if(type==='Magia'&&spellFx)item.flags['tagmar-token-fx']=clone(spellFx);
+ if(spellFx)item.flags['tagmar-token-fx']=clone(spellFx);
+ if(sync)item.flags.tagmarSync=clone(sync);
+ const edition=systemId==='tagmar3er_oficial'?'tagmar3er-oficial':systemId;
+ if(['tagmar_rpg','tagmar3er-oficial'].includes(edition)&&pack&&sourceId){
+  item._stats={compendiumSource:'Compendium.'+edition+'.'+pack+'.Item.'+sourceId};
+  const reused=item.flags.tagmarSync?.reusedDefinition;
+  if(reused?.collection==='tagmar_rpg.criando-fichas-t3er')reused.collection=edition+'.criando-fichas-t3er';
+ }
  if(type==='Pertence'&&Number(item.system.quant??0)===0)item.system.quant=1;
  if(type==='Habilidade'&&Number(item.system.nivel??0)===0)item.system.total=-7;
  return item;

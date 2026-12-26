@@ -1,7 +1,7 @@
 import * as rules from '../vendor/rules.mjs';
 import schema from '../vendor/schema.json' with {type:'json'};
 
-export const VERSION='1.2.3';
+export const VERSION='1.2.4';
 export const ATTRS=['INT','AUR','CAR','FOR','FIS','AGI','PER'];
 export const TYPES=schema.Item.types;
 export const clone=value=>structuredClone(value);
@@ -108,7 +108,14 @@ export function recalculate(raw,mode='preserve',{initialEh=false}={}) {
   const actor=calculationActor(output),data={document:actor,items:actor.items,options:{editable:true}};
   const apply=updates=>{for(const [field,value] of Object.entries(updates)) {validateTree(value);if(value===undefined)throw Error(`Cálculo incompleto: ${field}.`);set(actor,field,value);set(output,field,value);}};
   const run=(fn,...args)=>{const update={};fn(data,update,...args);apply(update);};
-  if(actor.raca)run(rules._preparaCaracRaciais);
+  if(actor.raca){
+   run(rules._preparaCaracRaciais);
+   // Ao editar uma raça sem mudar o nome, resincronizar seus modificadores.
+   for(const attr of ATTRS){
+    const value=actor.raca.system.mod_racial[attr];
+    if(actor.system.mod_racial[attr]!==value)apply({['system.mod_racial.'+attr]:value});
+   }
+  }
   for(const group of ['atributos','mod_racial','carac_sort'])for(const value of Object.values(actor.system[group]??{}))if(typeof value==='number'&&Math.abs(value)>1000)throw Error('Atributo fora do limite de cálculo (±1000). Use Preservar valores para consultar esse arquivo.');
   if(mode==='sorteio'&&actor.raca){run(rules._caracSort);run(rules._calculaAjuste);}
   if(mode==='pontos')run(rules._setPontosRaca);

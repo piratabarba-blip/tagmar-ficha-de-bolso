@@ -1,6 +1,34 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {parseActor,sampleActor,serialize,recalculate,levelUp,newItem,Session,changes,set,clone} from '../src/model.mjs';
+import catalog from '../vendor/catalogo-tagmar.json' with {type:'json'};
+test('saldos temporários de EF e EH ficam separados dos máximos nos dois modos',()=>{
+ for(const mode of ['pontos','sorteio']){
+  const a=recalculate(sampleActor(),mode);
+  const {eh,ef}=a.system;
+  a.flags['tagmar-token-fx']={temporaryEH:[{remaining:5},{resource:'EF',remaining:2},{resource:'EF',remaining:1}]};
+  eh.value=eh.max+5;ef.value=ef.max+3;
+  const b=recalculate(a,mode);
+  assert.deepEqual(b.system.ef,ef);assert.deepEqual(b.system.eh,eh);
+  assert.deepEqual(recalculate(b,mode),b);
+  eh.value-=2;ef.value--;
+  const c=recalculate(a,mode);
+  assert.equal(c.system.ef.value,ef.value);assert.equal(c.system.eh.value,eh.value);
+  a.flags['tagmar-token-fx'].temporaryEH=[];
+  const d=recalculate(a,mode);
+  assert.equal(d.system.ef.value,ef.max);assert.equal(d.system.eh.value,eh.max);
+ }
+});
+test('catálogo tem referências únicas, ataques com FX e técnicas ambientais',()=>{
+ const get=(name,type)=>catalog.find(i=>i.name===name&&i.type===type);
+ assert.equal(new Set(catalog.map(i=>i.pack+'.'+i.sourceId)).size,catalog.length);
+ assert(catalog.every(i=>i.pack&&i.sourceId&&i.sync));
+ for(const name of ['Combate Aéreo','Combate Aquático','Duelar'])assert(get(name,'Tecnica_Combate'));
+ assert.equal(get('1 Moeda de Ouro','Pertence').system.peso,0.025);
+ assert.equal(get('Arco Longo Élfico','Combate').system.bonus_dano,'FOR');
+ const dart=get('Dardos de Gelo 1','Combate');
+ assert.equal(dart.system.tipo,'MAG');assert(dart.spellFx.jb2aFx.file);
+});
 test('abrir/salvar preserva integralmente IDs, flags, effects, itens e dados desconhecidos',()=>{
  const a=sampleActor();a.flags.terceiro={macro:'console.log(1)',data:[1,'texto',{deep:true}]};a.effects=[{_id:'effect01',changes:[{key:'system.ef.max',value:'4'}]}];a.prototypeToken={texture:{src:'worlds/aventura/token.webp'},flags:{foo:'bar'}};a.items[0].flags={outro:{a:1}};a.future={anything:true};
  assert.deepEqual(parseActor(serialize(a)),a);assert.deepEqual(recalculate(a,'preserve'),a);
